@@ -265,7 +265,13 @@ function previewTags(document) {
 }
 
 function pageTemplate(document, rendered) {
-  const tocItem = (item) => `<li><a href="#${item.slug}">${inlineMarkdown(item.label)}</a>${item.children?.length ? `<ol>${item.children.map(tocItem).join("")}</ol>` : ""}</li>`;
+  const tocItem = (item) => {
+    const step = item.label.match(/^(\d+\.) (.+)$/);
+    const label = step
+      ? `<span class="toc-step">${step[1]}</span> <span>${inlineMarkdown(step[2])}</span>`
+      : inlineMarkdown(item.label);
+    return `<li><a href="#${item.slug}">${label}</a>${item.children?.length ? `<ol>${item.children.map(tocItem).join("")}</ol>` : ""}</li>`;
+  };
   const toc = rendered.toc.map(tocItem).join("");
   const current = document.output;
   return `<!doctype html>
@@ -283,7 +289,7 @@ ${previewTags(document)}
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261009-reading-folio">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css">
     <script src="https://jehlp.net/site-theme/v2/components.js" defer></script>
-    <link rel="stylesheet" href="assets/styles.css?v=20261225-guide">
+    <link rel="stylesheet" href="assets/styles.css?v=20261225-sections">
   </head>
   <body data-site-tone="ochre">
     <a class="skip-link" href="#doc-content">Skip to document</a>
@@ -309,7 +315,7 @@ ${navLink("workflow.html", "Workflow", current === "workflow.html")}        <a h
         <article class="doc-content" id="doc-content">${rendered.preamble ? `<div class="doc-preamble">${rendered.preamble}</div>` : ""}${rendered.html}</article>
       </div>
     </main>
-    <script src="assets/app.js"></script>
+    <script src="assets/app.js?v=20261225-sections"></script>
   </body>
 </html>\n`;
 }
@@ -330,7 +336,7 @@ ${previewTags(document)}
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261009-reading-folio">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css">
     <script src="https://jehlp.net/site-theme/v2/components.js" defer></script>
-    <link rel="stylesheet" href="assets/styles.css?v=20261225-guide">
+    <link rel="stylesheet" href="assets/styles.css?v=20261225-sections">
   </head>
   <body data-site-tone="ochre">
     <a class="skip-link" href="#doc-content">Skip to code</a>
@@ -350,7 +356,7 @@ ${previewTags(document)}
       </header>
       <article class="doc-content code-document" id="doc-content"><pre data-copy-code><code class="language-${escapeHtml(document.language)}">${escapeHtml(code)}</code></pre></article>
     </main>
-    <script src="assets/app.js"></script>
+    <script src="assets/app.js?v=20261225-sections"></script>
   </body>
 </html>\n`;
 }
