@@ -289,7 +289,7 @@ ${previewTags(document)}
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261009-reading-folio">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css">
     <script src="https://jehlp.net/site-theme/v2/components.js" defer></script>
-    <link rel="stylesheet" href="assets/styles.css?v=20261225-sections">
+    <link rel="stylesheet" href="assets/styles.css?v=20261225-directory">
   </head>
   <body data-site-tone="ochre">
     <a class="skip-link" href="#doc-content">Skip to document</a>
@@ -336,7 +336,7 @@ ${previewTags(document)}
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261009-reading-folio">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css">
     <script src="https://jehlp.net/site-theme/v2/components.js" defer></script>
-    <link rel="stylesheet" href="assets/styles.css?v=20261225-sections">
+    <link rel="stylesheet" href="assets/styles.css?v=20261225-directory">
   </head>
   <body data-site-tone="ochre">
     <a class="skip-link" href="#doc-content">Skip to code</a>
