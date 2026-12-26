@@ -22,7 +22,7 @@
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261009-reading-folio">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css">
     <script src="https://jehlp.net/site-theme/v2/components.js" defer></script>
-    <link rel="stylesheet" href="assets/styles.css?v=20261225-files">
+    <link rel="stylesheet" href="assets/styles.css?v=20261226-steps">
   </head>
   <body data-site-tone="ochre">
     <a class="skip-link" href="#doc-content">Skip to document</a>
@@ -79,7 +79,7 @@ TRANSLATION PRIORITIES, IN ORDER
 4. Preserve approved terminology exactly.
 5. Preserve all IDs, tags, variables, and control syntax exactly.
 
-Do not invent context. When a line remains ambiguous, preserve the ambiguity. Add a short note.</code></pre></section><section class="doc-section" id="0-context-free-project-bootstrap"><h2>0. Context-free project bootstrap</h2><p>Use this prompt to give a new visual novel to an agent without previous chat context.</p><pre data-copy-code><code class="language-text">Act as the project lead for machine-assisted visual novel localization. Before target changes, read the workflow, project blueprint, round-trip/build guide, and editorial/runtime QA guide. Also read the supplied project manifest and each existing authority file.
+Do not invent context. When a line remains ambiguous, preserve the ambiguity. Add a short note.</code></pre></section><section class="doc-section" id="0-context-free-project-bootstrap"><h2><span class="guide-step">0.</span> <span>Context-free project bootstrap</span></h2><p>Use this prompt to give a new visual novel to an agent without previous chat context.</p><pre data-copy-code><code class="language-text">Act as the project lead for machine-assisted visual novel localization. Before target changes, read the workflow, project blueprint, round-trip/build guide, and editorial/runtime QA guide. Also read the supplied project manifest and each existing authority file.
 
 First, do a read-only readiness audit. Identify the actual runtime source, engine and build variants, and all visible text surfaces. Identify the stable-ID and schema design, extraction/import path, chapter dependency order, and editorial reading order. Identify narrator/viewpoint spans, identity/pronoun/voice authority files, and repeated text. Identify presentation limits, current review state, and release requirements.
 
@@ -103,7 +103,7 @@ Do not use chat history, a compiled output, or the current English draft as the 
 [WORKFLOW AND GUIDE PAGES]
 [PROJECT FILE TREE]
 [PROJECT MANIFEST OR EMPTY TEMPLATE]
-[EXISTING AUTHORITIES AND REPORTS]</code></pre></section><section class="doc-section" id="1-script-discovery-and-risk-scan"><h2>1. Script discovery and risk scan</h2><p>Use this prompt on representative excerpts from across the VN. Do not supply the complete script in one request.</p><pre data-copy-code><code class="language-text">Analyze the supplied visual novel source rows before translation. Do not translate the full excerpt.
+[EXISTING AUTHORITIES AND REPORTS]</code></pre></section><section class="doc-section" id="1-script-discovery-and-risk-scan"><h2><span class="guide-step">1.</span> <span>Script discovery and risk scan</span></h2><p>Use this prompt on representative excerpts from across the VN. Do not supply the complete script in one request.</p><pre data-copy-code><code class="language-text">Analyze the supplied visual novel source rows before translation. Do not translate the full excerpt.
 
 Return four sections:
 
@@ -122,7 +122,7 @@ Narration habits, register shifts, character-specific speech patterns, fragment/
 Distinguish observed evidence from inference. Quote only the shortest phrase needed to identify a pattern.
 
 [PROJECT BRIEF]
-[SOURCE ROWS WITH STABLE IDS AND CONTEXT]</code></pre></section><section class="doc-section" id="2-terminology-authority-proposal"><h2>2. Terminology-authority proposal</h2><pre data-copy-code><code class="language-text">Use the evidence below for terminology research. Do not do bulk translation. Propose additions or changes to the project's terminology authority.
+[SOURCE ROWS WITH STABLE IDS AND CONTEXT]</code></pre></section><section class="doc-section" id="2-terminology-authority-proposal"><h2><span class="guide-step">2.</span> <span>Terminology-authority proposal</span></h2><pre data-copy-code><code class="language-text">Use the evidence below for terminology research. Do not do bulk translation. Propose additions or changes to the project's terminology authority.
 
 For each entry return:
 - canonical source form
@@ -144,7 +144,7 @@ Rules:
 - Do not silently replace an approved term. Explain any proposed change.
 
 [CURRENT TERMINOLOGY AUTHORITY]
-[EVIDENCE ROWS]</code></pre></section><section class="doc-section" id="3-vn-specific-uncommon-grammar-guide-builder"><h2>3. VN-specific uncommon-grammar guide builder</h2><pre data-copy-code><code class="language-text">Create or extend a grammar and restructuring guide for translators of this visual novel. Limit the guide to this work.
+[EVIDENCE ROWS]</code></pre></section><section class="doc-section" id="3-vn-specific-uncommon-grammar-guide-builder"><h2><span class="guide-step">3.</span> <span>VN-specific uncommon-grammar guide builder</span></h2><pre data-copy-code><code class="language-text">Create or extend a grammar and restructuring guide for translators of this visual novel. Limit the guide to this work.
 
 Group repeated problems by construction. Each entry must contain:
 - a concise searchable heading
@@ -163,7 +163,7 @@ If context is insufficient, identify the necessary surrounding rows. Do not use 
 
 [PROJECT BRIEF]
 [CURRENT GRAMMAR GUIDE]
-[SOURCE ROWS WITH BEFORE/AFTER CONTEXT]</code></pre></section><section class="doc-section" id="4-reading-order-identity-voice-and-wordplay-audit"><h2>4. Reading-order, identity, voice, and wordplay audit</h2><p>Before bulk translation, run this prompt. When later scenes add evidence, extend the audit.</p><pre data-copy-code><code class="language-text">Read the supplied visual-novel script in player order. Create four short project authority files supported by evidence. Do not translate the full script.
+[SOURCE ROWS WITH BEFORE/AFTER CONTEXT]</code></pre></section><section class="doc-section" id="4-reading-order-identity-voice-and-wordplay-audit"><h2><span class="guide-step">4.</span> <span>Reading-order, identity, voice, and wordplay audit</span></h2><p>Before bulk translation, run this prompt. When later scenes add evidence, extend the audit.</p><pre data-copy-code><code class="language-text">Read the supplied visual-novel script in player order. Create four short project authority files supported by evidence. Do not translate the full script.
 
 1. READING AND REVEAL ORDER
 List chapter/route order, unlock prerequisites, narrator/POV, time period, and what the reader currently knows. Flag extraction order that differs from play order.
@@ -194,7 +194,7 @@ Label observation and inference. Respect reveal timing. State what context is st
 
 [PROJECT BRIEF]
 [CHAPTER/UNLOCK DATA]
-[SOURCE ROWS IN PLAYER ORDER]</code></pre></section><section class="doc-section" id="5-strict-batch-translation"><h2>5. Strict batch translation</h2><p>Where possible, protect complex tags with placeholders before you use this prompt.</p><pre data-copy-code><code class="language-text">Translate only the rows in TARGET ROWS. Do not change CONTEXT ROWS. Do not include CONTEXT ROWS in the output.
+[SOURCE ROWS IN PLAYER ORDER]</code></pre></section><section class="doc-section" id="5-strict-batch-translation"><h2><span class="guide-step">5.</span> <span>Strict batch translation</span></h2><p>Where possible, protect complex tags with placeholders before you use this prompt.</p><pre data-copy-code><code class="language-text">Translate only the rows in TARGET ROWS. Do not change CONTEXT ROWS. Do not include CONTEXT ROWS in the output.
 
 Return TSV only, with exactly these columns and no Markdown fence:
 line_id&lt;TAB&gt;target_text&lt;TAB&gt;notes
@@ -219,7 +219,7 @@ Requirements:
 [RELEVANT GRAMMAR-GUIDE SECTIONS]
 [SCENE/SPEAKER SUMMARY]
 [CONTEXT ROWS]
-[TARGET ROWS]</code></pre></section><section class="doc-section" id="6-bilingual-accuracy-and-continuity-review"><h2>6. Bilingual accuracy and continuity review</h2><p>This pass identifies errors first. It does not rewrite each line to match the reviewer's preferred style.</p><pre data-copy-code><code class="language-text">Audit each source/target pair as a bilingual visual-novel editor.
+[TARGET ROWS]</code></pre></section><section class="doc-section" id="6-bilingual-accuracy-and-continuity-review"><h2><span class="guide-step">6.</span> <span>Bilingual accuracy and continuity review</span></h2><p>This pass identifies errors first. It does not rewrite each line to match the reviewer's preferred style.</p><pre data-copy-code><code class="language-text">Audit each source/target pair as a bilingual visual-novel editor.
 
 Check, in order:
 1. meaning, omitted information, and invented information
@@ -241,7 +241,7 @@ Use the smallest revision that fixes the issue. Do not report a faithful line on
 [TERMINOLOGY AUTHORITY]
 [READING/REVEAL, IDENTITY, VOICE, AND WORDPLAY AUTHORITIES]
 [RELEVANT GRAMMAR GUIDE]
-[SOURCE/TARGET ROWS WITH CONTEXT]</code></pre></section><section class="doc-section" id="7-character-voice-and-prose-pass"><h2>7. Character voice and prose pass</h2><p>Run this pass only after bilingual accuracy review. First, read the source and target together. Then read the complete target-language chapter alone.</p><pre data-copy-code><code class="language-text">Edit this reviewed visual-novel chapter for character voice and natural target-language prose. Treat the current target as an editable draft. Preserve all established meaning and safeguards.
+[SOURCE/TARGET ROWS WITH CONTEXT]</code></pre></section><section class="doc-section" id="7-character-voice-and-prose-pass"><h2><span class="guide-step">7.</span> <span>Character voice and prose pass</span></h2><p>Run this pass only after bilingual accuracy review. First, read the source and target together. Then read the complete target-language chapter alone.</p><pre data-copy-code><code class="language-text">Edit this reviewed visual-novel chapter for character voice and natural target-language prose. Treat the current target as an editable draft. Preserve all established meaning and safeguards.
 
 For each line, consult the local exchange, speaker/narrator record, and route progression. Check:
 - diction, contraction rate, clause length, directness, hedging, and question style
@@ -260,7 +260,7 @@ Return:
 [PROJECT BRIEF]
 [IDENTITY AND VOICE AUTHORITIES]
 [WORDPLAY/GRAMMAR AUTHORITIES]
-[SOURCE/TARGET CHAPTER IN PLAYER ORDER]</code></pre></section><section class="doc-section" id="8-consistency-and-reveal-audit"><h2>8. Consistency and reveal audit</h2><pre data-copy-code><code class="language-text">Audit these translated batches against the terminology authority and timeline notes.
+[SOURCE/TARGET CHAPTER IN PLAYER ORDER]</code></pre></section><section class="doc-section" id="8-consistency-and-reveal-audit"><h2><span class="guide-step">8.</span> <span>Consistency and reveal audit</span></h2><pre data-copy-code><code class="language-text">Audit these translated batches against the terminology authority and timeline notes.
 
 Report only actionable findings in these groups:
 - non-approved spelling or capitalization
@@ -277,7 +277,7 @@ For each finding, give line_id, current text, required form or question, authori
 [TERMINOLOGY AND IDENTITY AUTHORITIES]
 [READING-ORDER/TIMELINE NOTES]
 [VOICE AND WORDPLAY LEXICAL-NETWORK RULES]
-[TRANSLATED ROWS]</code></pre></section><section class="doc-section" id="9-technical-and-row-correspondence-qa"><h2>9. Technical and row-correspondence QA</h2><p>After accuracy and prose edits, run this mechanical release check. Do not use it for style changes. If the check finds defects, apply corrections. Validate the corrections. Repeat the full-corpus check until the result is <code>CLEAN</code>.</p><pre data-copy-code><code class="language-text">Perform a complete final QA of these source/target rows. Do not propose optional rewrites.
+[TRANSLATED ROWS]</code></pre></section><section class="doc-section" id="9-technical-and-row-correspondence-qa"><h2><span class="guide-step">9.</span> <span>Technical and row-correspondence QA</span></h2><p>After accuracy and prose edits, run this mechanical release check. Do not use it for style changes. If the check finds defects, apply corrections. Validate the corrections. Repeat the full-corpus check until the result is <code>CLEAN</code>.</p><pre data-copy-code><code class="language-text">Perform a complete final QA of these source/target rows. Do not propose optional rewrites.
 
 Verify every row for:
 - exactly one matching stable ID, correct order, and English that corresponds to that Japanese row
@@ -295,7 +295,7 @@ If and only if every supplied row passes, return exactly `CLEAN`. Inspect the cu
 [PROJECT BRIEF]
 [AUTHORITY FILE INDEX IN CONFLICT-PRIORITY ORDER]
 [SOURCE/TARGET ROWS IN PLAYER ORDER]
-[CURRENT VALIDATOR OUTPUT]</code></pre></section><section class="doc-section" id="10-handoff-and-completion-audit"><h2>10. Handoff and completion audit</h2><p>Before project handoff or phase completion, run this audit.</p><pre data-copy-code><code class="language-text">Audit the project state. Do not translate or edit lines.
+[CURRENT VALIDATOR OUTPUT]</code></pre></section><section class="doc-section" id="10-handoff-and-completion-audit"><h2><span class="guide-step">10.</span> <span>Handoff and completion audit</span></h2><p>Before project handoff or phase completion, run this audit.</p><pre data-copy-code><code class="language-text">Audit the project state. Do not translate or edit lines.
 
 Verify and report:
 - canonical source/version/hash and rejected alternate sources
@@ -319,7 +319,7 @@ Nonblank targets do not prove that a first draft has passed review.
 
 [PROJECT BRIEF]
 [PROJECT MANIFESTS AND REPORTS]
-[VALIDATOR OUTPUT]</code></pre></section><section class="doc-section" id="11-repeated-and-parallel-passage-reconciliation"><h2>11. Repeated and parallel passage reconciliation</h2><pre data-copy-code><code class="language-text">Audit the full bilingual corpus for identical and near-identical Japanese passages. Include quotations, documents, flashbacks, retellings, alternate viewpoints, repeated scenes, ritual phrases, and key concepts. Normalize markup only to find candidates. Keep stable IDs and full scene context for decisions.
+[VALIDATOR OUTPUT]</code></pre></section><section class="doc-section" id="11-repeated-and-parallel-passage-reconciliation"><h2><span class="guide-step">11.</span> <span>Repeated and parallel passage reconciliation</span></h2><pre data-copy-code><code class="language-text">Audit the full bilingual corpus for identical and near-identical Japanese passages. Include quotations, documents, flashbacks, retellings, alternate viewpoints, repeated scenes, ritual phrases, and key concepts. Normalize markup only to find candidates. Keep stable IDs and full scene context for decisions.
 
 For each cluster, compare source wording, speaker/narrator, time, reveal state, dramatic function, tags, and existing English. Use the same English when the source and function are the same. If context requires a difference, preserve it. Record the exact reason. Report accidental variation in locked terminology, capitalization, titles, names, and repeated images. Report duplicate adjacent English words or linked terms.
 
@@ -327,7 +327,7 @@ Return stable-ID patch proposals and a cluster report. Do not apply a global rep
 
 [PROJECT BRIEF]
 [REPEATED-SOURCE CANDIDATE REPORT]
-[BILINGUAL ROWS WITH SCENE CONTEXT]</code></pre></section><section class="doc-section" id="12-support-presentation-and-stateful-runtime-qa"><h2>12. Support, presentation, and stateful runtime QA</h2><pre data-copy-code><code class="language-text">Audit the built game and the scenario table. Include choices, speaker labels, tips/glossary, menus, settings, popups, galleries, credits, and chapter select. Include textures, ruby/helper text, backlog, fonts, wrapping, page breaks, tags, portraits, backgrounds, and voice timing. Test each supported input method and resolution.
+[BILINGUAL ROWS WITH SCENE CONTEXT]</code></pre></section><section class="doc-section" id="12-support-presentation-and-stateful-runtime-qa"><h2><span class="guide-step">12.</span> <span>Support, presentation, and stateful runtime QA</span></h2><pre data-copy-code><code class="language-text">Audit the built game and the scenario table. Include choices, speaker labels, tips/glossary, menus, settings, popups, galleries, credits, and chapter select. Include textures, ruby/helper text, backlog, fonts, wrapping, page breaks, tags, portraits, backgrounds, and voice timing. Test each supported input method and resolution.
 
 Test these stateful sequences:
 - Repeatedly open and close tips.
@@ -347,7 +347,7 @@ Record the exact environment, starting state, actions, and expected and actual r
 [PROJECT BRIEF]
 [QA MATRIX]
 [BUILT GAME AND DEBUG INSTRUCTIONS]
-[KNOWN FAILURES]</code></pre></section><section class="doc-section" id="13-clean-build-patcher-and-release-audit"><h2>13. Clean build, patcher, and release audit</h2><pre data-copy-code><code class="language-text">Evaluate release readiness from an immutable supported installation. Verify exact input hashes. Rebuild with only canonical reviewed targets. Compare the build report and output hashes.
+[KNOWN FAILURES]</code></pre></section><section class="doc-section" id="13-clean-build-patcher-and-release-audit"><h2><span class="guide-step">13.</span> <span>Clean build, patcher, and release audit</span></h2><pre data-copy-code><code class="language-text">Evaluate release readiness from an immutable supported installation. Verify exact input hashes. Rebuild with only canonical reviewed targets. Compare the build report and output hashes.
 
 Test the following:
 - fresh installation and previous-version update

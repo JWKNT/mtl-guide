@@ -155,6 +155,14 @@ function fileDirectory(items) {
   }).join("")}</dl>`;
 }
 
+// Keep section numbers identical in the contents and the reading column.
+function stepLabel(label, className) {
+  const step = label.match(/^(\d+\.) (.+)$/);
+  return step
+    ? `<span class="${className}">${step[1]}</span> <span>${inlineMarkdown(step[2])}</span>`
+    : inlineMarkdown(label);
+}
+
 function renderMarkdown(markdown, foldSections = [], tocDepth = 2) {
   const lines = markdown.replace(/\r\n/g, "\n").split("\n");
   const used = new Set();
@@ -197,11 +205,11 @@ function renderMarkdown(markdown, foldSections = [], tocDepth = 2) {
         inSection = true;
         inDisclosure = foldSections.includes(slug);
         toc.push({ slug, label: label.replace(/`/g, ""), children: [] });
-        html += `<section class="doc-section${inDisclosure ? " doc-section--folded" : ""}" id="${slug}">${inDisclosure ? `<details><summary>${inlineMarkdown(label)}</summary>` : `<h2>${inlineMarkdown(label)}</h2>`}`;
+        html += `<section class="doc-section${inDisclosure ? " doc-section--folded" : ""}" id="${slug}">${inDisclosure ? `<details><summary>${inlineMarkdown(label)}</summary>` : `<h2>${stepLabel(label, "guide-step")}</h2>`}`;
       } else {
         // Optional nested contents for procedure steps; folded sections stay closed.
         if (level === 3 && tocDepth >= 3 && inSection && !inDisclosure) toc.at(-1)?.children.push({ slug, label: label.replace(/`/g, "") });
-        append(`<h${level} id="${slug}">${inlineMarkdown(label)}</h${level}>`);
+        append(`<h${level} id="${slug}">${stepLabel(label, "guide-step")}</h${level}>`);
       }
       index += 1;
       continue;
@@ -279,10 +287,7 @@ function previewTags(document) {
 
 function pageTemplate(document, rendered) {
   const tocItem = (item) => {
-    const step = item.label.match(/^(\d+\.) (.+)$/);
-    const label = step
-      ? `<span class="toc-step">${step[1]}</span> <span>${inlineMarkdown(step[2])}</span>`
-      : inlineMarkdown(item.label);
+    const label = stepLabel(item.label, "toc-step");
     return `<li><a href="#${item.slug}">${label}</a>${item.children?.length ? `<ol>${item.children.map(tocItem).join("")}</ol>` : ""}</li>`;
   };
   const toc = rendered.toc.map(tocItem).join("");
@@ -302,7 +307,7 @@ ${previewTags(document)}
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261009-reading-folio">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css">
     <script src="https://jehlp.net/site-theme/v2/components.js" defer></script>
-    <link rel="stylesheet" href="assets/styles.css?v=20261225-files">
+    <link rel="stylesheet" href="assets/styles.css?v=20261226-steps">
   </head>
   <body data-site-tone="ochre">
     <a class="skip-link" href="#doc-content">Skip to document</a>
@@ -349,7 +354,7 @@ ${previewTags(document)}
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261009-reading-folio">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css">
     <script src="https://jehlp.net/site-theme/v2/components.js" defer></script>
-    <link rel="stylesheet" href="assets/styles.css?v=20261225-files">
+    <link rel="stylesheet" href="assets/styles.css?v=20261226-steps">
   </head>
   <body data-site-tone="ochre">
     <a class="skip-link" href="#doc-content">Skip to code</a>
