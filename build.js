@@ -10,8 +10,8 @@ const documents = [
   {
     source: "README.md",
     output: "workflow.html",
-    title: "Workflow",
-    summary: "Use this process for source verification, text inventory, context authorities, translation, review, handoff, and release.",
+    title: "Translating a visual novel",
+    summary: "Check the source text, prepare a glossary, and translate the script. Review the result in the game before release.",
     foldSections: ["files"],
     tocDepth: 3,
   },
@@ -283,13 +283,14 @@ ${previewTags(document)}
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261009-reading-folio">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css">
     <script src="https://jehlp.net/site-theme/v2/components.js" defer></script>
-    <link rel="stylesheet" href="assets/styles.css?v=20261009-reading-folio">
+    <link rel="stylesheet" href="assets/styles.css?v=20261225-guide">
   </head>
   <body data-site-tone="ochre">
     <a class="skip-link" href="#doc-content">Skip to document</a>
     <header class="site-header site-header--identity">
       <div class="site-brand"><img class="site-mark" src="https://jehlp.net/site-theme/v2/marks/mtl-guide.png" width="32" height="32" alt=""><span class="site-title">MTL Guide</span></div>
       <nav aria-label="Primary navigation">
+        <a href="index.html">All guides</a>
 ${navLink("workflow.html", "Workflow", current === "workflow.html")}        <a href="index.html#templates">Templates</a>
         <a href="index.html#references">Reference</a>
         <span class="site-utility-pair"><a class="site-home" href="https://jehlp.net/" aria-label="Home — jehlp.net" title="Home — jehlp.net"><span aria-hidden="true">✳</span></a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Use dark theme" aria-pressed="false">◐</button></span>
@@ -329,13 +330,14 @@ ${previewTags(document)}
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261009-reading-folio">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css">
     <script src="https://jehlp.net/site-theme/v2/components.js" defer></script>
-    <link rel="stylesheet" href="assets/styles.css?v=20261009-reading-folio">
+    <link rel="stylesheet" href="assets/styles.css?v=20261225-guide">
   </head>
   <body data-site-tone="ochre">
     <a class="skip-link" href="#doc-content">Skip to code</a>
     <header class="site-header site-header--identity">
       <div class="site-brand"><img class="site-mark" src="https://jehlp.net/site-theme/v2/marks/mtl-guide.png" width="32" height="32" alt=""><span class="site-title">MTL Guide</span></div>
       <nav aria-label="Primary navigation">
+        <a href="index.html">All guides</a>
         <a href="workflow.html">Workflow</a>
         <a href="index.html#templates">Templates</a>
         <a href="index.html#references">Reference</a>

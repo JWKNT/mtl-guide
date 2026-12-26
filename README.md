@@ -1,8 +1,8 @@
 # Visual Novel MTL Workflow
 
-This guide gives a reusable process for machine-assisted visual novel translation. The process includes translation, review, validation, and repeatable builds. It also records the state needed to continue work.
+Use this guide to translate a visual novel with machine assistance. It covers review, validation, and repeatable builds. Keep a record of each step so another translator can continue your work.
 
-The public workflow examples are fictional. Keep extracted scripts, game assets, keys, and project notes that contain spoilers private.
+The examples are fictional. Keep extracted scripts, game assets, keys, and project notes that contain spoilers private.
 
 ## Files
 
