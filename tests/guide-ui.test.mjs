@@ -33,6 +33,8 @@ test('the workflow folds its duplicate file directory without omitting source li
   const source = readFileSync(new URL('README.md', root), 'utf8');
   const files = html.match(/<section[^>]*id="files"[^>]*>([\s\S]*?)<\/section>/)?.[1];
   assert.ok(files);
+  assert.match(files, /<dl class="guide-files">/);
+  assert.equal((files.match(/<dt>/g) || []).length, (files.match(/<dd>/g) || []).length);
   assert.match(files, /<details><summary>Files<\/summary>/);
   for (const [, href] of source.split('## Files')[1].split('## Workflow')[0].matchAll(/\]\(([^)]+)\)/g)) {
     assert.ok(files.includes(`href="${href}"`), href);

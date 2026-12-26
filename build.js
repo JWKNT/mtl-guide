@@ -143,6 +143,18 @@ function isSpecial(lines, index) {
   return !line.trim() || /^```/.test(line) || /^#{1,4}\s/.test(line) || /^>\s?/.test(line) || /^[-*]\s+/.test(line) || /^\d+\.\s+/.test(line) || /^---+$/.test(line.trim()) || (line.includes("|") && /^\s*\|?\s*:?-+/.test(next));
 }
 
+// Render a directory only when every item is a linked file followed by
+// its description. Keep the original path, including the directory prefix.
+function fileDirectory(items) {
+  const files = items.map(item => item.match(/^\[`([^`]+)`\]\(([^)]+)\): (.+)$/));
+  if (files.some(file => !file)) return "";
+  return `<dl class="guide-files">${files.map(([, path, url, description]) => {
+    const split = path.lastIndexOf("/") + 1;
+    const folder = split ? `<span>${escapeHtml(path.slice(0, split))}</span>` : "";
+    return `<div><dt><a href="${escapeHtml(url)}"><code>${folder}${escapeHtml(path.slice(split))}</code></a></dt><dd>${inlineMarkdown(description)}</dd></div>`;
+  }).join("")}</dl>`;
+}
+
 function renderMarkdown(markdown, foldSections = [], tocDepth = 2) {
   const lines = markdown.replace(/\r\n/g, "\n").split("\n");
   const used = new Set();
@@ -216,7 +228,8 @@ function renderMarkdown(markdown, foldSections = [], tocDepth = 2) {
     if (/^[-*]\s+/.test(line)) {
       const items = [];
       while (index < lines.length && /^[-*]\s+/.test(lines[index])) items.push(lines[index++].replace(/^[-*]\s+/, ""));
-      append(`<ul>${items.map((item) => `<li>${inlineMarkdown(item)}</li>`).join("")}</ul>`);
+      const directory = inDisclosure && toc.at(-1)?.slug === "files" && fileDirectory(items);
+      append(directory || `<ul>${items.map((item) => `<li>${inlineMarkdown(item)}</li>`).join("")}</ul>`);
       continue;
     }
 
@@ -289,7 +302,7 @@ ${previewTags(document)}
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261009-reading-folio">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css">
     <script src="https://jehlp.net/site-theme/v2/components.js" defer></script>
-    <link rel="stylesheet" href="assets/styles.css?v=20261225-directory">
+    <link rel="stylesheet" href="assets/styles.css?v=20261225-files">
   </head>
   <body data-site-tone="ochre">
     <a class="skip-link" href="#doc-content">Skip to document</a>
@@ -336,7 +349,7 @@ ${previewTags(document)}
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261009-reading-folio">
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css">
     <script src="https://jehlp.net/site-theme/v2/components.js" defer></script>
-    <link rel="stylesheet" href="assets/styles.css?v=20261225-directory">
+    <link rel="stylesheet" href="assets/styles.css?v=20261225-files">
   </head>
   <body data-site-tone="ochre">
     <a class="skip-link" href="#doc-content">Skip to code</a>
